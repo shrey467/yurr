@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>💘</title>
+  <meta name="theme-color" content="#ffffff" />
+  <style>
+    :root{
+      --bg1:#ffffff;
+      --bg2:#fff3f7;
+      --ink:#111827;
+      --muted:#6b7280;
+      --accent:#ff3b7a;
+      --accent2:#ff7aa8;
+      --card:#ffffffcc;
+      --stroke:#e5e7eb;
+      --shadow: 0 18px 50px rgba(17,24,39,.10);
+      --radius: 22px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background:
+        radial-gradient(900px 600px at 15% 10%, var(--bg2), transparent 55%),
+        radial-gradient(900px 600px at 90% 25%, #fff0f6, transparent 60%),
+        radial-gradient(900px 700px at 50% 95%, #ffe7f0, transparent 65%),
+        linear-gradient(180deg, var(--bg1), #fff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width: 420px;
+    }
+
+    .card{
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .top{
+      padding: 22px 22px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid #f1d7e2;
+      background: #fff;
+      font-size: 12px;
+      color: var(--muted);
+      white-space:nowrap;
+    }
+
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(255,59,122,.10);
+    }
+
+    .hero{
+      padding: 6px 22px 18px;
+      text-align:left;
+    }
+
+    h1{
+      margin: 8px 0 6px;
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .sub{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .countdown{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .tile{
+      background:#fff;
+      border: 1px solid var(--stroke);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align:center;
+    }
+
+    .num{
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+      font-weight: 750;
+      letter-spacing:-0.01em;
+    }
+
+    .lbl{
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .divider{
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #f1d7e2, transparent);
+      margin: 0 22px;
+    }
+
+    .question{
+      padding: 18px 22px 8px;
+      text-align:left;
+    }
+
+    .q{
+      font-size: 18px;
+      margin: 0 0 6px;
+      font-weight: 700;
+      letter-spacing:-0.01em;
+    }
+
+    .hint{
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .actions{
+      padding: 6px 22px 22px;
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+    }
+
+    button{
+      -webkit-tap-highlight-color: transparent;
+      appearance:none;
+      border: none;
+      cursor:pointer;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      flex: 1 1 150px;
+      transition: transform .06s ease, box-shadow .18s ease, background .18s ease;
+      user-select:none;
+    }
+
+    button:active{ transform: scale(.99); }
+
+    .yes{
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 22px rgba(255,59,122,.22);
+    }
+    .yes:hover{ box-shadow: 0 14px 30px rgba(255,59,122,.26); }
+
+    .no{
+      background:#fff;
+      color: var(--ink);
+      border: 1px solid var(--stroke);
+    }
+
+    .footer{
+      padding: 0 22px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .tiny{
+      display:flex; align-items:center; gap:8px;
+    }
+
+    .heart{
+      width: 10px; height: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      transform: rotate(45deg);
+      position: relative;
+      border-radius: 2px;
+      opacity: .9;
+    }
+    .heart:before, .heart:after{
+      content:"";
+      position:absolute;
+      width: 10px; height: 10px;
+      background: inherit;
+      border-radius: 50%;
+      top:-5px; left:0;
+    }
+    .heart:after{ left:-5px; top:0; }
+
+    .modal{
+      position: fixed;
+      inset: 0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      background: rgba(17,24,39,.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .modal.on{ display:flex; }
+
+    .sheet{
+      width: min(420px, 100%);
+      background:#fff;
+      border: 1px solid var(--stroke);
+      border-radius: 24px;
+      box-shadow: 0 22px 70px rgba(17,24,39,.25);
+      overflow:hidden;
+    }
+
+    .sheetTop{
+      padding: 18px 18px 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .x{
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      border: 1px solid var(--stroke);
+      background:#fff;
+      font-weight: 800;
+    }
+
+    .sheetBody{
+      padding: 0 18px 18px;
+    }
+
+    .big{
+      margin: 6px 0 6px;
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing:-0.02em;
+      font-weight: 800;
+    }
+    .small{
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .confetti{
+      height: 10px;
+      background: linear-gradient(90deg, #ff3b7a, #ff7aa8, #ffd1e1, #ff3b7a);
+      opacity: .9;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card" aria-label="Valentine page">
+      <div class="top">
+        <div class="badge"><span class="dot"></span><span id="yearLabel">Valentine’s Countdown</span></div>
+        <div class="badge" id="tzLabel">Local time</div>
+      </div>
+
+      <div class="hero">
+        <h1>One tiny question.</h1>
+        <p class="sub">A minimalist, mobile-first link. No pressure. (Okay… a little.)</p>
+
+        <div class="countdown" aria-label="Countdown timer">
+          <div class="tile"><div class="num" id="d">—</div><div class="lbl">Days</div></div>
+          <div class="tile"><div class="num" id="h">—</div><div class="lbl">Hours</div></div>
+          <div class="tile"><div class="num" id="m">—</div><div class="lbl">Min</div></div>
+          <div class="tile"><div class="num" id="s">—</div><div class="lbl">Sec</div></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="question">
+        <p class="q">Will the coomster be my valentine?</p>
+        <p class="hint" id="hintLine">Answer carefully. The universe is watching.</p>
+      </div>
+
+      <div class="actions">
+        <button class="yes" id="yesBtn">Yes 💖</button>
+        <button class="no" id="noBtn">No 😐</button>
+      </div>
+
+      <div class="footer">
+        <div class="tiny"><span class="heart"></span><span id="targetLine">Counting down to Feb 14</span></div>
+        <div class="tiny" id="statusLine">✨</div>
+      </div>
+
+      <div class="confetti"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Response modal">
+    <div class="sheet">
+      <div class="sheetTop">
+        <div class="badge"><span class="dot"></span>Confirmed</div>
+        <button class="x" id="closeBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="sheetBody">
+        <p class="big" id="modalTitle">Okay wow.</p>
+        <p class="small" id="modalText">You just made the coomster’s day. 🌹</p>
+        <button class="yes" id="copyBtn" style="width:100%; margin-top: 4px;">Copy the “Yes” receipt</button>
+        <p class="small" id="copyNote" style="margin-top:10px; display:none;">Copied. Screenshot it for blackmail later.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Countdown (mobile-first + "insta clean") ---
+    const dEl = document.getElementById('d');
+    const hEl = document.getElementById('h');
+    const mEl = document.getElementById('m');
+    const sEl = document.getElementById('s');
+
+    const yearLabel = document.getElementById('yearLabel');
+    const tzLabel = document.getElementById('tzLabel');
+    const targetLine = document.getElementById('targetLine');
+    const statusLine = document.getElementById('statusLine');
+    const hintLine = document.getElementById('hintLine');
+
+    // Show the user's IANA timezone if available
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "your timezone";
+    tzLabel.textContent = tz;
+
+    function nextValentinesDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      // Local midnight at start of Feb 14
+      let target = new Date(y, 1, 14, 0, 0, 0, 0);
+      if (now >= target) target = new Date(y + 1, 1, 14, 0, 0, 0, 0);
+      return target;
+    }
+
+    let target = nextValentinesDate();
+
+    function pad2(n){ return String(n).padStart(2, '0'); }
+
+    function renderCountdown() {
+      const now = new Date();
+      const diff = target - now;
+
+      const isToday = now.getMonth() === 1 && now.getDate() === 14;
+      const targetYear = target.getFullYear();
+
+      yearLabel.textContent = `Valentine’s Countdown • ${targetYear}`;
+      targetLine.textContent = `Counting down to Feb 14, ${targetYear} (local)`;
+
+      if (diff <= 0) {
+        dEl.textContent = "00";
+        hEl.textContent = "00";
+        mEl.textContent = "00";
+        sEl.textContent = "00";
+        statusLine.textContent = "It’s Valentine’s Day 💘";
+        hintLine.textContent = "This is your sign.";
+        // If we've passed midnight, move to next year after a short grace window
+        target = nextValentinesDate();
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+
+      dEl.textContent = pad2(days);
+      hEl.textContent = pad2(hours);
+      mEl.textContent = pad2(mins);
+      sEl.textContent = pad2(secs);
+
+      if (days <= 1) statusLine.textContent = "Close. Very close. 🫣";
+      else if (days <= 7) statusLine.textContent = "One week energy 💗";
+      else statusLine.textContent = "Clock’s ticking ✨";
+    }
+
+    renderCountdown();
+    setInterval(renderCountdown, 250);
+
+    // --- Buttons (No gently dodges, Yes opens modal) ---
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const modal = document.getElementById('modal');
+    const closeBtn = document.getElementById('closeBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const copyNote = document.getElementById('copyNote');
+
+    // Mobile-friendly "No" dodge: moves on tap/click, and also on hover for desktop
+    function nudgeNo() {
+      const card = document.querySelector('.card');
+      const rect = card.getBoundingClientRect();
+      const maxX = Math.min(120, rect.width * 0.25);
+      const maxY = 80;
+
+      const x = (Math.random() * 2 - 1) * maxX;
+      const y = (Math.random() * 2 - 1) * maxY;
+
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+    noBtn.addEventListener('mouseover', nudgeNo);
+    noBtn.addEventListener('click', (e) => { e.preventDefault(); nudgeNo(); });
+
+    yesBtn.addEventListener('click', () => {
+      const daysLeft = parseInt(dEl.textContent, 10);
+      document.getElementById('modalTitle').textContent = "That’s a yes.";
+      document.getElementById('modalText').textContent =
+        (Number.isFinite(daysLeft) && daysLeft <= 7)
+          ? "Perfect timing. The coomster approves. 🌹"
+          : "You just made the coomster’s day. 🌹";
+
+      modal.classList.add('on');
+      copyNote.style.display = "none";
+    });
+
+    function closeModal(){ modal.classList.remove('on'); }
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    // Copy a cute receipt text
+    copyBtn.addEventListener('click', async () => {
+      const targetYear = target.getFullYear();
+      const receipt =
+`💘 Valentine Receipt
+Result: YES 💖
+Question: "Will the coomster be my valentine?"
+Countdown: Feb 14, ${targetYear} (local)
+Timestamp: ${new Date().toLocaleString()}`;
+      try{
+        await navigator.clipboard.writeText(receipt);
+        copyNote.style.display = "block";
+      }catch(err){
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = receipt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        copyNote.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>
